@@ -1,0 +1,37 @@
+THE MARKET: WHAT IT DOES AND WHAT YOU MAY CALL
+
+The market is finished on the streamer's side (written, not yet run in a live game). You don't write a market, prices, money, saving or Discord. This file is so that you know what the hall belongs to.
+
+WHAT IT DOES
+- It is a second-hand shop. Viewers sell gear their soldier doesn't need and get Nuggets. With Nuggets they buy gear that other viewers sold.
+- The shop never makes an item. Everything in it was sold by a real viewer, and it is gone once somebody has bought it. At first the shop is empty.
+- Only two packs are always there: +100 health for 70 Nuggets and +0.5x power for 200 Nuggets.
+- Buying costs four times what selling brings.
+- Viewers trade in Discord, with the streamer's bot. That is the only way viewers are told about.
+- A soldier that is fighting can't trade until the fight is over.
+
+WHAT NUGGETS ARE NOT
+- They can't be bought. Not with money, not with TikTok coins, not with gifts, not on a website.
+- They can't be paid out or turned into anything outside the game.
+- They never stand next to a price in money, coins or gifts.
+- How many Nuggets somebody has, and what they own, is private. It is never shown in public.
+
+THE CALLS (all on the server thread, if nothing else is said)
+
+    /** A line for everybody on the shop's TV. The viewer may be null. Never a balance in it. */
+    void news(Viewers.Viewer v, boolean good, String text)
+
+    /** What is for sale and the last lines, as JSON text. Any thread. At most a second old. Nothing private in it. */
+    String screen()
+
+screen() looks like this (invented example):
+
+    {"open": true,
+     "items": [{"no": 14, "name": "Iron Chestplate", "count": 1, "price": 40}],
+     "packs": [{"name": "+100 health", "price": 70}, {"name": "+0.5x power", "price": 200}],
+     "news": [{"no": 1712, "good": true, "text": "Leo bought Iron Chestplate"}]}
+
+After every sale or purchase the real market calls MatchRooms.errand(viewer). That is the only thing that sends a soldier to the hall by itself.
+
+IN YOUR COPY
+Market.java in this folder is a small PRACTICE version. It trades nothing. "!sell" or "!buy 12" in your test game only acts as if a trade had gone through, so that the soldier walks. The streamer's real Market replaces it. Never send the practice version back.

@@ -1,0 +1,225 @@
+THE SHOP HALL: RULES AND CODE (2-GAME-CODE, new version, replaces every earlier one)
+
+Read JOB-BUILD-THE-SHOP-HALL.txt first. This file says how the hall has to behave and which names the parts call each other by. The first version of every part is in the .java files beside it.
+A name that is neither here nor in the source you were given doesn't exist: ask for it, don't invent it.
+
+
+=== 0. THE HALL ===
+
+The shop is a real place in the Minecraft world: a small hall with a counter and a large TV that shows what is for sale. It stands far beside the arena, has its own camera and its own stream.
+
+Nobody trades in the hall itself. Viewers sell and buy in Discord. After a trade that viewer's tiny soldier gets up, walks out of the arena, comes in through the door of the hall, stands in front of the TV and walks home 90 seconds later. There is no chest, no villager, no menu and no Minecraft trade window.
+
+NOTHING IN THE GAME EXPLAINS IT. No sign, no text, no chat bubble and no line on a TV says that soldiers walk there or how to get there. Viewers are meant to notice it. If a soldier can't go, it stays, and nothing says why.
+
+Two chat words work but are never shown anywhere: "!visit" (or 🚪) goes there, "!arena" (or 🏟️, also without the invisible character at its end) goes back.
+
+RULES FOR THE SOLDIERS
+- One viewer has one soldier, never two. From the start of a trip until the soldier is back, away(viewer) is true.
+- "Called to a fight" always wins, in every moment of a trip: on the way out, in the hall, on the way back.
+- Never touch a soldier's gear, bag, Nuggets or saved data. A soldier in the hall is only a body.
+- Who is in the hall is kept only in memory. After a restart everybody is in the arena.
+- If a body has disappeared for any reason, send its viewer home with host.enterArena. Never leave a viewer without a soldier.
+- Each soldier has its own standing place. 40 places; the 41st stays in the arena.
+- The words count only if the message is nothing else: "!visit" yes, "how do I !visit" no. One word every 5 seconds for each viewer.
+- Somebody who typed "!visit" and is quiet for 10 minutes (no chat, no like) walks home.
+
+RULES FOR THE HALL
+- All sizes and positions are constants at the top, measured from one middle block. The streamer will move things after the first look.
+- About 15 wide, 11 deep and 7 high inside. Floor, walls, ceiling, light everywhere, one doorway in the east wall, 1 wide and 2 high, with 3 blocks of floor outside it.
+- The large TV hangs on the north wall, 9 wide and 5 high, its lower edge 2 blocks over the floor. host.hangTv places it.
+- A counter in front of the TV, 40 standing places in rows in front of the counter, a free way to the door.
+- The camera spot is near the south wall and looks north. It sees TV, counter and door.
+- Colours: orange, purple and dark blue, only blocks of normal Minecraft. No water, no lava, nothing that burns, falls, moves or makes noise.
+- Built in steps, at most 400 blocks in one tick.
+- Before the first block it looks whether the whole space is empty. If anything stands there, it builds nothing and says where. If its own hall stands there already, it isn't built again, so changes by hand stay.
+
+RULES FOR THE CAMERA
+- "/roomcam shop" puts a crew member into spectator mode at the camera spot. "/roomcam off" puts them back where they were, in the game mode they had.
+- If they drift away, they are put back, at most once a second. It changes nothing for anybody else.
+
+
+Java 21, Minecraft 1.21.1, NeoForge, official Mojang names. Everything runs on the server thread. Never start a thread, never wait or sleep. All your code runs on a server without a screen, so never use a class from net.minecraft.client.
+
+
+=== 1. THE VIEWER ===
+
+A viewer is com.clayarena.Viewers.Viewer. You may read these and never change them:
+
+    String id;        // the same viewer always has the same id: use it as the key in your maps
+    String name;      // as it is shown
+    long lastSeen;    // System.currentTimeMillis() of their last chat, like or gift
+
+The same Viewer object stays for as long as the server runs.
+
+
+=== 2. ROOMHOST: WHAT YOU CAN CALL ===
+
+RoomHost.java. MatchRooms.java fills it. Change neither without saying so.
+
+package com.clayarena;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.Vec3;
+
+interface RoomHost {
+
+    /** The world everything stands in. */
+    ServerLevel level();
+
+    /** The block in the middle of the shop's floor (the floor block itself). */
+    BlockPos shopMiddle();
+
+    /** Why this soldier can't leave the arena now. */
+    enum No { FIGHT, BIG_MODE, NOT_HERE }
+
+    /** null = it may go. */
+    No whyNot(Viewers.Viewer v);
+
+    /**
+     * Its soldier gets up and walks out of the arena, and its body there is taken away. Then "gone" runs, once.
+     * away(v) in your Rooms has to be true BEFORE you call this.
+     * If the viewer is called to a fight on the way, "gone" never runs, and callHome(v) comes instead.
+     */
+    void leaveArena(Viewers.Viewer v, Runnable gone);
+
+    /** It is in the arena again and takes a seat. Take its body in the shop away and make away(v) false BEFORE you call this. */
+    void enterArena(Viewers.Viewer v);
+
+    /**
+     * A body for this viewer's soldier, with its looks, name and gear. It stands still, can't be hurt, picks nothing up and drops nothing.
+     * Only for somebody whose body in the arena is gone.
+     */
+    Mob spawn(Viewers.Viewer v, Vec3 at, float yaw);
+
+    /** Lets a body from spawn walk there. "there" runs once when it has arrived. If it finds no way it is put there. If the body is gone, "there" never runs. */
+    void walk(Mob soldier, Vec3 to, Runnable there);
+
+    /** Hangs a TV that shows what is for sale. lowerLeft is its lower left block as somebody in front of it sees it, facing is the side its picture is on. */
+    void hangTv(BlockPos lowerLeft, Direction facing, int width, int height);
+
+    /** Keeps the chunks from corner to corner loaded, or lets them go. */
+    void keepLoaded(BlockPos from, BlockPos to, boolean on);
+
+    /** A line for everybody on the shop's TV. */
+    void news(String text);
+
+    /** A line for the server's log, for finding mistakes. */
+    void log(String text);
+}
+
+
+=== 3. WHAT THE GAME CALLS IN YOUR CLASSES ===
+
+These names and types have to be exactly like this. What is behind them is yours.
+
+final class Rooms {
+
+    Rooms(RoomHost host)
+
+    /** Once on every server tick, 20 times a second. */
+    void tick()
+
+    /** A chat message. true = it was a command of yours, and the game does nothing more with it. */
+    boolean chat(Viewers.Viewer v, String text)
+
+    /** It sold or bought something, wherever that was asked for: it comes by itself, looks round, and goes home 90 seconds after the last trade. */
+    void errand(Viewers.Viewer v)
+
+    /** true from the start of a trip until the soldier is back. The game asks this before it gives anybody a seat. Has to be quick. */
+    boolean away(Viewers.Viewer v)
+
+    /** Its body in the shop, or null. */
+    Mob soldier(Viewers.Viewer v)
+
+    /**
+     * It is needed in the arena at once: called to a fight, or thrown out by the crew.
+     * Before this returns, its body in the shop is gone, away(v) is false, and nothing you planned for it happens any more.
+     * Don't call enterArena here: the game takes over.
+     */
+    void callHome(Viewers.Viewer v)
+
+    /** A big mode begins, or the arena is reset: callHome for everybody, then enterArena for nobody. */
+    void allHome()
+
+    /** The crew opens or closes the shop. Closing: everybody walks out, and nobody new comes in. */
+    void open(boolean yes)
+    boolean isOpen()
+
+    /** For the crew: how many are in, how many on the way, open or closed. */
+    String status()
+}
+
+final class ShopHall {
+
+    ShopHall(RoomHost host)
+
+    /** Called every tick until it returns true. Builds a small piece each time. */
+    boolean step()
+
+    /** null = all right. Otherwise why it couldn't be built, for the crew, with the place. */
+    String problem()
+}
+
+final class RoomCam {
+
+    RoomCam(RoomHost host, ShopHall hall)
+
+    /** "/roomcam shop" or "/roomcam off". The game has checked that this player may do it. Returns the answer they see. */
+    String command(ServerPlayer p, String room)
+
+    /** Once on every server tick. */
+    void tick()
+
+    /** true = this player only films. The game then never moves them. */
+    boolean films(ServerPlayer p)
+
+    /** They left the server. */
+    void left(ServerPlayer p)
+}
+
+Rooms makes its own ShopHall and calls step() from tick(). Until the hall stands, the shop counts as closed. Give Rooms a method "ShopHall hall()", so that the game can hand the hall to RoomCam.
+
+
+=== 4. ONE TRIP, STEP BY STEP ===
+
+To the shop:
+ 1. errand(v) or chat(v, "!visit"): check open, full, 5 seconds, host.whyNot(v).
+      Any answer but null: it stays where it is, and nothing says why.
+ 2. Remember v as on the way and keep a standing place for it. From now on away(v) is true.
+ 3. host.leaveArena(v, gone).
+ 4. In gone: is v still on this same trip? If not, do nothing. Otherwise host.spawn outside the door, then host.walk through the door to its place.
+
+Back:
+ 1. "!arena", 90 seconds after the last trade, ten quiet minutes, or closing: host.walk to the door, then outside.
+ 2. There: take the body away with discard(), free the place, forget v, then host.enterArena(v).
+
+If v types !arena while still on the way in, finish coming in first, then go back.
+
+THE MOST IMPORTANT TRAP: something you planned runs later than you think. A viewer can be called home and start a new trip before an old "gone" or "there" runs. So give every trip its own number or object, and let each planned step check first that this trip is still the current one.
+
+Leftover bodies: after a crash, a soldier's body may still stand in the hall while its viewer is in the arena. So give every body you spawn the tag "clayarena_shop" with addTag. Every 100 ticks take away each entity with that tag in the hall that isn't in your list.
+
+
+=== 5. MINECRAFT 1.21.1, AS THIS MOD USES IT ===
+
+These lines are used in the mod in the same way:
+
+    level.setBlock(pos, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+    Blocks.ORANGE_CONCRETE.defaultBlockState()
+    level.getEntities((Entity) null, new AABB(...), e -> e.getTags().contains("clayarena_shop"))
+    mob.discard();  mob.isAlive();  mob.isRemoved();  mob.position();  mob.addTag("...");
+
+    // cameras, p is a net.minecraft.server.level.ServerPlayer
+    p.gameMode.getGameModeForPlayer()
+    p.setGameMode(GameType.SPECTATOR);
+    p.setCamera(p);
+    p.teleportTo(level, x, y, z, yaw, pitch);      // yaw 180 looks north, pitch 0 is level, 90 is straight down
+    level.getServer().getPlayerList().getPlayers()
+
+A soldier is about a third of a block tall. It walks up half blocks and full blocks. North is minus z, east is plus x.
+
+A place on the floor is the block above it: floor block at y, soldier at y + 1, in the middle of the block (x + 0.5, z + 0.5).

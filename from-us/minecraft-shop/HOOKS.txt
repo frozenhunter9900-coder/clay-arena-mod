@@ -1,0 +1,106 @@
+THE SHOP HALL: HOOKS IN THE EXISTING FILES (for the 0.13.87 source)
+
+These are the only changes in files that exist already. Everything is in src/main/java/com/clayarena/. Find each place yourself in the source you were given; it is described here in words, because the game's source must never be copied into a public place.
+Each of these places was found exactly once in 0.13.87. Nothing here has been compiled yet, so a wrong name or type can turn up. If a place looks different in your copy, stop and ask.
+Keep the comment "// mode: shop" at the end of every line you add.
+
+1. Match.java
+   WHERE: a field, right after the field "versus"
+   ADD:
+       final Market market = new Market(this); // mode: shop (practice)
+       final MatchRooms shop = new MatchRooms(this); // mode: shop
+
+2. Match.java
+   WHERE: tick(), right after party.tick(), before the question whether a big mode is on
+   ADD:
+       shop.tick(); // mode: shop
+
+3. Match.java
+   WHERE: the chat event, right before the emotes are asked (emotes.chat)
+   ADD:
+       if (shop.chat(v, e.text())) break; // mode: shop, "!visit" and "!arena"
+       if (market.chat(v, e.text()) != null) break; // mode: shop (practice)
+
+4. Match.java
+   WHERE: these eight methods are private. Take away only the word "private", so that MatchRooms can call them:
+       Mob standUp(Viewers.Viewer v)
+       void walkTo(Mob m, Vec3 target, double reach, Runnable done)
+       Vec3 nearestDoor(Vec3 p)
+       boolean isNext(Viewers.Viewer v)
+       void seat(Viewers.Viewer v)
+       Mob walkingOut(Viewers.Viewer v)
+       void dropWalker(Mob m)
+       boolean walkMode()
+
+5. Match.java
+   WHERE: seat(Viewer, boolean fromFight), right before the line that asks whether it fights, is next or has a seat already
+   ADD:
+       if (shop.away(v)) return; // mode: shop, no second soldier
+
+6. Match.java
+   WHERE: a new method next to seat(Viewer)
+   ADD:
+       /** On a seat, or a light figure on one. */ // mode: shop
+       boolean hasPlace(Viewers.Viewer v) { return seatOf.containsKey(v.id) || gallery.has(v); }
+
+7. Match.java
+   WHERE: where the two next fighters are called down (the loop with standUp(next[i])), right before that line
+   ADD:
+       shop.callHome(next[i]); // mode: shop, a fight always wins
+
+8. Match.java
+   WHERE: callDown(Viewer, int side), first line
+   ADD:
+       shop.callHome(v); // mode: shop
+
+9. Match.java
+   WHERE: unseat(Viewer), first line
+   ADD:
+       shop.callHome(v); // mode: shop
+
+10. Match.java
+   WHERE: leave(Viewer), first line: whoever is in the shop walks home by themselves
+   ADD:
+       if (shop.away(v)) return; // mode: shop
+
+11. Match.java
+   WHERE: clearWalking(), first line
+   ADD:
+       shop.allHome(); // mode: shop
+
+12. Match.java
+   WHERE: clearStands(), first line
+   ADD:
+       shop.allHome(); // mode: shop
+
+13. Match.java
+   WHERE: where the match is closed, right after versus.close()
+   ADD:
+       shop.close(); // mode: shop
+
+14. Match.java
+   WHERE: soldierOf(Viewer): instead of its last line "return null;"
+   ADD:
+       return shop.soldier(v); // mode: shop
+
+15. ArenaConfig.java
+   WHERE: two settings, after versusCenter
+   ADD:
+       public boolean shopRoom = false, shopOpen = false; // mode: shop
+       public int[] shopMiddle; // mode: shop, null = far beside the arena
+
+16. ArenaCommands.java
+   WHERE: register(...), first lines
+   ADD:
+       d.register(literal("arena").requires(s -> s.hasPermission(2)).then(literal("shop") // mode: shop
+               .executes(c -> ok(c, ClayArena.match().shop.status()))
+               .then(literal("open").executes(c -> ok(c, ClayArena.match().shop.open(true))))
+               .then(literal("close").executes(c -> ok(c, ClayArena.match().shop.open(false))))
+               .then(literal("here").executes(c -> ok(c, ClayArena.match().shop.place(c.getSource().getPlayerOrException()))))));
+       d.register(literal("roomcam").requires(s -> s.hasPermission(2)) // mode: shop
+               .then(argument("room", StringArgumentType.word()).executes(c -> ok(c, ClayArena.match().shop.film(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "room"))))));
+
+LEFT OUT ON PURPOSE, THE STREAMER'S SIDE DOES IT IN THE NEWER VERSION
+- The list on the TV in the hall: in your copy the TV stays dark. That is right.
+- What changes for gifts, dropping things, the stadium cameras and the big modes while a soldier is in the shop.
+- The real market, saving, and Discord.

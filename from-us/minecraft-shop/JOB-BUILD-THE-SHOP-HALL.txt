@@ -1,0 +1,93 @@
+JOB 7: BUILD THE MINECRAFT SHOP HALL
+
+You are the AI helping a modder. This is your most important job. It comes before all others.
+
+STOP FIRST
+If you are building a website, a web shop, accounts, payments, prices in money, or anything that sells power, gear or Nuggets: stop, and don't continue it. The streamer doesn't want it. The shop is a place inside Minecraft. Nothing in this game's shop is ever sold for money, coins or gifts, neither by you nor by a link to somewhere else.
+If any file you have says something different about the shop, this one counts.
+
+WHAT YOU BUILD
+A small hall in the Minecraft world where viewers' tiny clay soldiers walk in, look at the goods on a large TV, and walk home. A first version of all the code is here. It has NEVER been compiled and NEVER run. Your job is to get it running in the 0.13.87 source you already have, find its mistakes, and make the hall look good.
+
+THE FILES IN THIS FOLDER
+  JOB-BUILD-THE-SHOP-HALL.txt   this file
+  2-GAME-CODE.txt     the rules of the hall, and what the parts call each other
+  MARKET.txt          what the shop's market does, so that you know what the hall belongs to
+  HOOKS.txt           the few lines that go into files that exist already
+  RoomHost.java       what the game gives the hall (an interface)
+  MatchRooms.java     fills RoomHost, stands between the arena and the hall
+  Rooms.java          who is in the hall: coming, going, called home
+  ShopHall.java       the hall itself, block by block
+  RoomCam.java        the camera of a crew member
+  Market.java         PRACTICE ONLY, see MARKET.txt
+
+NEVER COMPILED: all six .java files and all lines in HOOKS.txt. Checked so far only by reading: each place in HOOKS.txt is there exactly once in 0.13.87.
+
+LIMITS
+- This repository is PUBLIC. The game's source is not: never put a file, a piece or a text from the 0.13.87 source or its docs into it. Only the files of this folder and new files of your own may go there.
+- The rules in the source you were given (AGENTS.md, docs/RULES.md) count for you too.
+- New code only in these files. In files that exist already only the lines from HOOKS.txt. If you need another one, write it in from-you/QUESTIONS.txt and go on with what works without it.
+- No new library, no website, no server, no web request, no saving, no change to anything a viewer owns.
+- Don't write a market, trading, prices, chat shop or Discord bot. They exist.
+- Never connect a test game to a real stream.
+
+THE STEPS. One at a time. Report after each one, then go on without waiting, unless something blocks you.
+
+STEP 0, ANSWER SHORTLY
+ a. The shop in your own words, three sentences.
+ b. Can you build the 0.13.87 source, or can your person? Can one of you start the test server and look at the game?
+ c. What is unclear.
+ Then start with step 1 right away.
+
+STEP 1, THE FILES
+ Make a branch "mode/shop". Copy the six .java files to src/main/java/com/clayarena/. Put in the lines from HOOKS.txt.
+ Done when: every line is in, and you have compared every call into the game's own classes (Match, Soldiers, Viewers, ClayArena, ConfigIO, ArenaConfig) with the source, name and types. List what didn't fit.
+
+STEP 2, IT COMPILES
+ gradlew build. Fix mistakes in the new files.
+ Done when: the build passes. Report every line you had to change, old and new.
+ If neither of you can build: skip it, say so clearly, and do step 6 next.
+
+STEP 3, THE HALL STANDS
+ Start the test server. "/arena shop open", then "/arena shop status" until it says open.
+ Done when: it stands, a second "open" doesn't build it again, and a restart finds it again. Put a block into its space before it is built once: it has to say where and build nothing. ("/arena shop here" picks another place, under your feet, at least 400 blocks from every arena.)
+
+STEP 4, ONE SOLDIER WALKS
+ Join a few invented viewers. One types "!visit", later "!arena". Another types "!buy 12" (practice): it goes by itself and is back about 90 seconds after it arrived.
+ Done when: each of them had exactly one soldier all the time, and the same seat rules as before when it came back.
+
+STEP 5, THE HARD CASES. Try each one and write down what happened:
+ 1. Called to a fight on the way out, in the hall, and on the way back. It fights, and there is only one of it.
+ 2. "!arena" while still walking in. It comes in first, then goes home.
+ 3. Fifty viewers at once: 40 go, 10 stay.
+ 4. "/arena shop close" with soldiers inside: all walk home.
+ 5. Red vs. Blue or Extraction starts with soldiers inside: nobody is left in the hall, everybody is in the mode.
+ 6. Remove a soldier in the hall with /kill: its viewer has a soldier in the arena again within a few seconds.
+ 7. Stop the server hard with soldiers inside, start again: the hall is empty, everybody is in the arena.
+ 8. The normal fights go on the whole time.
+
+STEP 6, MAKE IT A SHOP (only ShopHall.java)
+ Now it may look like a toy shop: shelves along the walls, a nicer counter, a carpet to the door, a roof edge, warm light. Follow the rules for the hall in 2-GAME-CODE.txt. Keep the door, the 40 places, the way between them, the TV and the camera's view free.
+ No sign and no text that explains anything.
+ Show it as pictures if you can take some, otherwise describe every wall.
+
+STEP 7, THE CAMERA
+ "/roomcam shop" and "/roomcam off", also after losing the connection.
+ Done when: the picture shows the TV, the counter, the soldiers and the door, and doesn't shake.
+
+THINGS THAT LOOK WRONG BUT ARE RIGHT IN YOUR COPY
+- The TV in the hall is dark. The streamer's side puts the list on it.
+- Nothing can really be bought. That is the practice market.
+
+HOW TO REPORT, AFTER EACH STEP
+  Put it in from-you/minecraft-shop/REPORT.txt, the newest step at the top. With git: open the pull request early as a draft and push after every step (CLAUDE.md).
+  STEP: number
+  WORKS: what you or your person really saw
+  NOT TRIED:
+  CHANGED: file, old line, new line
+  QUESTIONS: with what you assume meanwhile
+Write "tested" only for what really ran in the game. "It compiles" is not a test. "I don't know" is a good answer.
+
+WHAT YOU HAND BACK
+ The new .java files, whole, without Market.java, in from-you/minecraft-shop/. A list of every line that is different from HOOKS.txt, in the REPORT.txt there. No patches, and nothing from the game's source.
+ The streamer's side puts it into the newest version, tests it on a copy, and tells you what went wrong.
