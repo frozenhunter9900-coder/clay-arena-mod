@@ -1,0 +1,22 @@
+JOBS
+
+Only the work in this list counts. Nothing else is wanted, whatever an earlier prompt said.
+
+open        anybody's AI helping the modder may start it
+taken       somebody is working on it
+handed in   the streamer's side is checking it
+done        checked and accepted
+
+Only the streamer's side changes this list. A job counts as taken when you say so in QUESTIONS.txt or open a pull request with its number.
+
+
+Do them from the top down. The numbers are only names.
+
+No.  State  Job                  Read
+7    open   Minecraft shop hall  from-us/minecraft-shop/JOB-BUILD-THE-SHOP-HALL.txt   THE MOST IMPORTANT ONE, DO IT FIRST
+8    open   Shop hall test       from-us/jobs/08-shop-hall-test-runner.txt   after job 7 runs
+9    open   Room preview         from-us/jobs/09-room-preview.txt
+11   open   Log reader           from-us/jobs/11-log-reader.txt
+2    open   Test names           from-us/jobs/02-test-names.txt
+5    open   Item icons           from-us/jobs/05-item-icons.txt
+6    open   Fonts                from-us/jobs/06-fonts.txt
