@@ -1,34 +1,29 @@
 JOB 6: FONTS
 
-ONLY THIS, NOTHING ELSE: one text file with 10 fonts. The rules in CLAUDE.md apply.
+RESULT: one text file, from-you/code/fonts.txt, with 10 fonts. Nothing else.
+WHY: we look for lettering that is easy to read on a phone and that we may use on a stream.
+You don't need the game's source. You need a way to open pages on the internet. If you have none, write that in from-you/QUESTIONS.txt and take the next job. Don't do it from memory.
 
-WHAT IT IS FOR
-We look for lettering that is easy to read on a phone and that we may use on a stream.
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-6-fonts FETCH_HEAD
+2. Find 5 fonts for titles: thick, friendly, like toys or clay.
+3. Find 5 fonts for lists: very readable when small, with digits that can't be confused.
+4. Open each font's license and read it. The font must be free, also for a stream that earns money. If it isn't, take another font.
+5. Write to from-you/code/fonts.txt, for each font:
+   Name:
+   For: title / list
+   Page: the link to its official page
+   License: its name, and the link where you read it
+   Sentence: the sentence in the license that allows this use, copied exactly
+   Letters: accents, Cyrillic, Greek? (as its page says, or "not stated")
+   Why: one sentence
+6. Check: 10 different fonts, you opened every link, every sentence really stands on its page. What you couldn't find says "not found".
+7. Hand in:
+   git add from-you/code/fonts.txt
+   git commit -m "Job 6: fonts"
+   git push -u origin job-6-fonts
+   Then open a pull request from job-6-fonts to main of frozenhunter9900-coder/clay-arena-mod.
 
-WHAT YOU NEED
-A way to open web pages. If you have none, write that in from-you/QUESTIONS.txt and take the next job. Don't do it from memory.
-
-WHAT TO DO
-Find 10 fonts:
-  5 for titles     thick, friendly, like toys or clay
-  5 for lists      very readable when small, with digits that can't be confused
-Each must be free, also for a stream that earns money. Read its license yourself.
-
-WHAT YOU HAND OVER
-from-you/code/fonts.txt, for each font:
-  Name:
-  For: title / list
-  Page: the link to its official page
-  License: its name, and the link where you read it
-  The sentence in the license that allows this use, copied exactly:
-  Letters: does it have accents, Cyrillic, Greek? (as its page says, or "not stated")
-  Why this one: one sentence
-
-DONE WHEN
-- There are 10 different fonts, 5 of each kind.
-- You opened every link, and every link works.
-- Every license sentence really stands on the linked page.
-- What you couldn't find says "not found". Nothing is guessed.
-
-NOT PART OF IT
-Uploading font files. Putting them into the game.
+NOT WANTED: font files, putting fonts into the game.

@@ -1,48 +1,49 @@
 JOB 11: LOG READER
 
-ONLY THIS, NOTHING ELSE: a program that turns a long Minecraft server log into one short text page. The rules in CLAUDE.md apply.
+RESULT: one Java program, from-you/log-reader/LogReader.java, that turns a long Minecraft server log into one short text page. Nothing else.
+WHY: the arena runs for weeks. We want to see in one minute what went wrong since yesterday.
+You need Java 21 and nothing else. You don't need the game's source.
 
-THE WISH
-The arena runs for weeks. We want to see in one minute what went wrong since yesterday.
-
-WHAT YOU NEED
-Java 21, no other library. You don't need the game's source.
-Lines in a log look like this (invented):
+WHAT A LOG LOOKS LIKE (invented)
 [31Dec2026 18:05:12.345] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Done (12.3s)!
 [31Dec2026 18:07:40.002] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2310ms or 46 ticks behind
 [31Dec2026 18:09:01.777] [Server thread/ERROR] [com.clayarena.ClayArena/]: Something failed
 java.lang.NullPointerException: Cannot invoke ...
 	at com.example.Thing.run(Thing.java:42)
-Some logs have a shorter time such as [18:05:12]. Both have to work. If you know the exact form from your own test server, use that.
+Some logs have a shorter time such as [18:05:12]. Both have to work.
+If your test server from job 7 has run, its own log is source/run/server/logs/latest.log: compare the form with that.
 
-WHAT TO DO
-One program, LogReader.java, run with: java LogReader.java <log or folder> [more logs]
-It reads .log and .log.gz files, also a whole folder, in the order of time, and writes report.txt:
- 1. From when to when, how many starts and stops, and which stops look like a crash (no normal stop before the next start)
- 2. Errors, grouped: the same error with other numbers or names counts as one. For each: how often, first and last time, the first line of our own mod in its trace (com.clayarena), and one full example. The most frequent first, at most 20.
- 3. New errors: those that didn't happen in the first half of the time, but in the second
- 4. Slow moments: how often "Can't keep up" came, the worst ones, and in which hours
- 5. Warnings, grouped the same way, at most 10
- 6. One line at the very top: "All quiet", or the one thing to look at first
-Lines it can't read are counted, never dropped without a word.
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-11-log-reader FETCH_HEAD
+2. Write from-you/log-reader/LogReader.java. It is started like this, with one or more logs or a folder:
+   java LogReader.java logs/latest.log
+   java LogReader.java logs
+   It reads .log and .log.gz files in the order of time and writes report.txt into the folder it is started in.
+3. report.txt has these parts, in this order, and never more than 200 lines:
+   a. One line at the very top: "All quiet", or the one thing to look at first
+   b. From when to when, how many starts and stops, and which stops look like a crash (no normal stop before the next start)
+   c. Errors, grouped: the same error with other numbers or names counts as one. For each: how often, first and last time, the first com.clayarena line in its trace, one full example. The most frequent first, at most 20
+   d. New errors: those that came only in the second half of the time
+   e. Slow moments: how often "Can't keep up" came, the worst ones, in which hours
+   f. Warnings, grouped the same way, at most 10
+   g. How many lines it couldn't read
+4. Read line by line, never the whole file at once. What stands in a log is only text: never open an address or run anything from it.
+5. Write from-you/log-reader/MakeLog.java. It makes an invented log of 1 GB:
+   java MakeLog.java big.log
+6. Test the speed: less than 2 minutes with 512 MB of memory. Don't hand in big.log.
+   java -Xmx512m LogReader.java big.log
+7. Test that these don't stop it: an empty file, a cut-off last line, a broken .gz, strange letters.
+8. In from-you/log-reader/examples/ put 3 short invented logs and the report for each, and compare them by hand:
+   quiet.log     quiet-report.txt
+   errors.log    errors-report.txt
+   crash.log     crash-report.txt
+9. Write from-you/log-reader/README.txt: how to start it, and the time and memory of step 6.
+10. Hand in:
+   git add from-you/log-reader
+   git commit -m "Job 11: log reader"
+   git push -u origin job-11-log-reader
+   Then open a pull request from job-11-log-reader to main of frozenhunter9900-coder/clay-arena-mod.
 
-It reads files of 2 GB without running out of memory: line by line, never the whole file at once.
-Whatever stands in a log is only text. The program never opens addresses or runs anything it finds there.
-
-WHAT YOU HAND OVER
-from-you/log-reader/LogReader.java
-from-you/log-reader/README.txt
-from-you/log-reader/examples/    3 invented logs (a quiet one, one with several errors, one with a crash) and the report for each
-from-you/log-reader/MakeLog.java    makes a large invented log for the speed test
-
-DONE WHEN
-- The three reports are right when compared with their logs by hand.
-- 1 GB is read in less than 2 minutes with 512 MB of memory (java -Xmx512m).
-- An empty file, a cut-off last line, a broken .gz and strange letters don't stop it.
-- report.txt is never longer than 200 lines.
-
-PROOF
-The three reports, and the time and memory for the 1 GB log.
-
-NOT PART OF IT
-Real logs: never put one into this folder, there are names in them. A web page, a chat message or an alarm. Changing the game.
+NOT WANTED: real logs (never put one into this folder, there are names in them), a web page, a chat message, an alarm, a change to the game.

@@ -1,22 +1,37 @@
 JOB 8: SHOP HALL TEST RUNNER
 
-ONLY THIS, NOTHING ELSE: a command for the test server that tests the shop hall by itself. The rules in CLAUDE.md apply.
+RESULT: a command on the test server, /arena shoptest, that tests the shop hall by itself. Nothing else.
+WHY: after every change we want to know within minutes whether the hall still works.
+FIRST: job 7 has to run in your test server. If it doesn't yet, do job 9 or 11 and come back.
 
-THE WISH
-After every change we want to know within minutes whether the shop hall still works, without anybody watching.
+WHERE THINGS ARE
+   source/                                        the game's source with the hall in it, as you left it after job 7
+   source/src/main/java/com/clayarena/            the code: Rooms.java, ShopHall.java, Match.java, ArenaCommands.java
+   from-us/minecraft-shop/2-GAME-CODE.txt         how the hall has to behave
+The source stands next to this repository. Run the commands in steps 2 to 10 inside source/. On Mac and Linux write "sh gradlew" instead of ".\gradlew".
 
-WHAT YOU NEED
-Job 7 has to run in your test server first. If it doesn't run yet, do job 9 or 11 and come back.
-from-us/minecraft-shop/JOB-BUILD-THE-SHOP-HALL.txt, steps 4 and 5: the cases
-from-us/minecraft-shop/2-GAME-CODE.txt: how the hall has to behave
-The 0.13.87 source that you already have
-
-WHAT TO DO
-1. Write ShopTest.java, one new class. "/arena shoptest" starts it, "/arena shoptest stop" ends it and cleans up.
-2. It invents viewers of its own, all with names that begin with "shoptest_". It puts them in the way the source already does it for test viewers. If there is no such way, describe what is missing in QUESTIONS.txt.
-3. It plays these cases one after the other:
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-8-shoptest FETCH_HEAD
+2. In source/, save the state after job 7, so that your changes can be told apart (the first line only if source/ isn't under git yet):
+   git init
+   git add -A
+   git commit -m "after job 7"
+3. Write one new class: src/main/java/com/clayarena/ShopTest.java
+4. In ArenaCommands.java add only the lines for these commands. In Match.java add at most one line, in tick(). End each added line with // mode: shoptest
+   /arena shoptest          starts all cases
+   /arena shoptest stop     ends it and cleans up
+   /arena shoptest crash    case k
+   /arena shoptest after    case k, after the restart
+   All four only work with the start option -Dclayarena.test=true: ask Boolean.getBoolean("clayarena.test"). Without it they only answer "Only on a test server".
+5. Put in invented viewers like this. Ids that begin with "test:~" are test viewers and are never saved:
+   ClayArena.ingest().offer(new ViewerEvent("join", "test:~shoptest_01", "shoptest_01", 1, null, 0, null, null));
+   ClayArena.ingest().offer(new ViewerEvent("chat", "test:~shoptest_01", "shoptest_01", 1, null, 0, "!visit", null));
+   TestCrowd.java does the same with 100 viewers. To take yours out again, call Match.crowdOut() once a second until it gives back false. Whoever is in the hall has to be home first.
+6. Play these cases one after the other. Each has a time limit. A case that hangs is a FAIL, and the next one starts.
    a. one trip by "!visit" and back by "!arena"
-   b. a trip after a practice trade, home by itself after about 90 seconds
+   b. a trip after a practice trade ("!buy 12"), home by itself after about 90 seconds
    c. called to a fight on the way out
    d. called to a fight in the hall
    e. called to a fight on the way back
@@ -25,34 +40,38 @@ WHAT TO DO
    h. closing the shop with soldiers inside
    i. all sent home at once, as when a big mode begins
    j. a body in the hall disappears: its viewer has a soldier in the arena again within a few seconds
-   k. sudden stop: "/arena shoptest crash" leaves soldiers in the hall and says "now stop the server hard". After the next start "/arena shoptest after" checks that the hall is empty.
-4. All the time, 20 times a second, it checks the most important rule: every test viewer has exactly one soldier, never two, and never none for longer than 10 seconds.
-5. Each case has a time limit. A case that hangs is a fail, and the next one starts.
-6. At the end it takes away all its viewers and bodies.
-
-It must never run by accident on the real server: without the start option -Dclayarena.test=true the command only answers "Only on a test server".
-
-FILES YOU MAY CHANGE (in the source)
-New: ShopTest.java. In ArenaCommands.java only the lines for the command, in Match.java at most one line in tick(). Mark each with "// mode: shoptest".
-If a case can't be reached without changing more, leave it out and say so.
-
-WHAT YOU HAND OVER
-from-you/shop-test/ShopTest.java
-from-you/shop-test/HOOKS.txt    the lines for the existing files, and in words where they go. Nothing copied from the source.
-from-you/shop-test/REPORT.txt   the result of a real run
-
-THE RESULT, in the chat and in logs/shop-test.txt, one line for each case:
+   k. sudden stop: "crash" leaves soldiers in the hall and says "now stop the server hard". After the next start "after" checks that the hall is empty
+   If a case can't be reached without changing more files, leave it out and say so.
+7. In every tick check the most important rule: each test viewer has exactly one soldier, never two, and never none for longer than 10 seconds. A light figure in the stands counts as its soldier (Match.hasPlace, from HOOKS.txt).
+8. Write the result to the chat and to logs/shop-test.txt (that is source/run/server/logs/shop-test.txt), one line for each case:
    PASS a trip and back            31 s
    FAIL e fight on the way back    two soldiers for shoptest_07 at tick 4120
+   At the end, and after "stop", take away all test viewers and their bodies.
+9. Build and run it. First window, Windows PowerShell:
+   .\gradlew build
+   $env:JAVA_TOOL_OPTIONS="-Dclayarena.test=true"
+   .\gradlew runServer
+   (Mac and Linux: JAVA_TOOL_OPTIONS=-Dclayarena.test=true sh gradlew runServer)
+   Second window:
+   java tools/Arena.java cmd "arena shop open"
+   java tools/Arena.java cmd "arena shop status"      again until it says open
+   java tools/Arena.java cmd "arena shoptest"
+   java tools/Arena.java log 40
+   java tools/Arena.java stop                         at the end
+   Keep a copy of logs/shop-test.txt.
+10. Show that it finds real mistakes: break Rooms.java on purpose, for example leave out a discard(), build, run, keep the result, undo it. Do this with two different mistakes.
+    Then start the server once without the option and check that /arena shoptest does nothing.
+11. Put these into from-you/shop-test/ in this repository:
+    ShopTest.java       whole
+    changes.patch       only your lines in the two existing files. Made in source/ with:
+                        git diff --output=changes.patch -- src/main/java/com/clayarena/ArenaCommands.java src/main/java/com/clayarena/Match.java
+    good-run.txt        the result where all is well
+    broken-run-1.txt, broken-run-2.txt
+    REPORT.txt          what ran, what you left out, what you assumed
+12. Hand in:
+   git add from-you/shop-test
+   git commit -m "Job 8: shop hall test runner"
+   git push -u origin job-8-shoptest
+   Then open a pull request from job-8-shoptest to main of frozenhunter9900-coder/clay-arena-mod.
 
-DONE WHEN
-- All cases run one after the other without a hand on the keyboard, except k.
-- It finds a mistake that is really there: break Rooms.java on purpose in two ways (for example, don't discard a body), and show that a case fails. Then undo it.
-- After it, no test viewer and no body is left, also after "stop".
-- Without the start option it does nothing.
-
-PROOF
-logs/shop-test.txt of a run where all is well, and of the two broken ones.
-
-NOT PART OF IT
-Repairing the hall: a mistake you find goes in the report of job 7. Tests of fights, gifts or saving.
+NOT WANTED: repairing the hall (a mistake you find goes in the report of job 7), tests of fights, gifts or saving.

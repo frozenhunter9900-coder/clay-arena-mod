@@ -1,43 +1,42 @@
-JOB 9: PREVIEW OF A ROOM WITHOUT MINECRAFT
+JOB 9: PICTURES OF THE SHOP HALL WITHOUT MINECRAFT
 
-ONLY THIS, NOTHING ELSE: a small Java program that turns the building code of a room into pictures. The rules in CLAUDE.md apply.
+RESULT: a small Java program in from-you/room-preview/ that turns ShopHall.java into seven pictures. Nothing else.
+WHY: we want to see how the hall looks without starting a game.
+You need Java 21 and nothing else (java.awt and javax.imageio draw and save pictures). You don't need the game's source or Minecraft.
 
-THE WISH
-We want to see how a room like the shop hall looks without starting a game.
+WHERE THINGS ARE
+   from-us/minecraft-shop/ShopHall.java     the hall. Use it unchanged, from where it is
+   from-us/minecraft-shop/RoomHost.java     what the hall calls. Use it unchanged too
 
-WHAT YOU NEED
-from-us/minecraft-shop/ShopHall.java and RoomHost.java. You don't need the game's source for this job, or Minecraft.
-Java 21. No other library: java.awt and javax.imageio can draw and save pictures.
-
-WHAT TO DO
-1. ShopHall.java builds through RoomHost and a few Minecraft classes (BlockPos, BlockState, Blocks, ServerLevel and so on). Write tiny stand-ins of your own for the ones it uses, with the same names, that only remember which block stands where. Write them yourself. Copy nothing from Minecraft or NeoForge.
-2. Run the unchanged ShopHall.java against them, step by step, until it says that it stands.
-3. Draw the result:
-   above.png     from above with the ceiling taken off, one square for each block, the 40 standing places as dots with their numbers
-   north.png     the inside of each wall, seen from the middle: also south.png, east.png, west.png
-   camera.png    what the camera sees, in perspective, from ShopHall.camera() with its direction, 1920 x 1080, 70 degrees high
-   corner.png    the whole room from a corner above, with the ceiling and the two near walls taken off
-4. Each kind of block gets one colour that you choose, close to the real one. A block without a colour is drawn in bright pink and named in the output. Don't use pictures from Minecraft.
-5. In camera.png soldiers stand on all 40 places, as simple figures a third of a block tall.
-6. The program also checks and prints:
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-9-room-preview FETCH_HEAD
+2. In from-you/room-preview/src/ write tiny stand-ins for the Minecraft classes that the two files import, with the same package and name, for example src/net/minecraft/core/BlockPos.java. They only remember which block stands where. Also needed: src/com/clayarena/Viewers.java with an empty class Viewer in it.
+   Write them yourself. Copy nothing from Minecraft or NeoForge.
+3. Write the program: from-you/room-preview/src/com/clayarena/RoomPreview.java (this package, because ShopHall isn't public). It calls ShopHall.step() until stands() is true, then draws.
+4. List your own .java files in from-you/room-preview/files.txt, one path on each line. Then this has to work inside from-you/room-preview/:
+   javac -encoding UTF-8 -d out ../../from-us/minecraft-shop/ShopHall.java ../../from-us/minecraft-shop/RoomHost.java @files.txt
+   java -Djava.awt.headless=true -cp out com.clayarena.RoomPreview
+   Put both lines into run.bat and run.sh. Don't hand in the folder out/.
+5. Draw into from-you/room-preview/pictures/:
+   above.png                                    from above without the ceiling, one square for each block, the 40 standing places as dots with their numbers
+   north.png, south.png, east.png, west.png     the inside of each wall, seen from the middle
+   camera.png                                   what the camera sees: from ShopHall.camera() with CAMERA_YAW and CAMERA_PITCH, 1920 x 1080, 70 degrees high, with a simple figure a third of a block tall on each of the 40 places
+   corner.png                                   the whole room from a corner above, without the ceiling and the two near walls
+   Each kind of block gets one colour that you choose, close to the real one. A block without a colour is bright pink and named in the output. No pictures from Minecraft.
+6. Let the program check and print:
    - Can one walk from outside through the door to each of the 40 places (1 wide, 2 high)?
    - Does a block stand in a standing place, or right in front of the camera?
    - How much of the TV does the camera see, in percent?
-   - How many blocks, how many steps, and most blocks in one step
+   - How many blocks, how many steps, and the most blocks in one step?
+7. Test it:
+   - run.bat or run.sh makes all seven pictures in less than 30 seconds, opens no window and needs no internet. Save what it prints as good-run.txt
+   - put a block into the doorway in a COPY of ShopHall.java and run with that: the check has to find it. Save what it prints as blocked-door.txt
+8. Hand in:
+   git add from-you/room-preview
+   git commit -m "Job 9: room preview"
+   git push -u origin job-9-room-preview
+   Then open a pull request from job-9-room-preview to main of frozenhunter9900-coder/clay-arena-mod.
 
-WHAT YOU HAND OVER
-from-you/room-preview/    the program with the stand-ins, all as .java files
-from-you/room-preview/README.txt    the one command that runs it, for Windows and Linux
-from-you/room-preview/pictures/     the seven pictures
-
-DONE WHEN
-- One command makes all seven pictures from the unchanged ShopHall.java in less than 30 seconds.
-- Somebody who changes a colour or moves the counter in ShopHall.java sees it in the pictures after running it again.
-- A block put into the doorway on purpose is found by the check.
-- It opens no window and needs no internet.
-
-PROOF
-The pictures, and the printed output of a good run and of the one with the blocked door.
-
-NOT PART OF IT
-Changing the hall. Making it look like Minecraft exactly. A viewer in a browser.
+NOT WANTED: changing the hall, making it look exactly like Minecraft, anything in a browser.

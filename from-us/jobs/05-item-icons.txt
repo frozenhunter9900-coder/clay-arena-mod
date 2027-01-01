@@ -1,27 +1,35 @@
 JOB 5: ITEM ICONS
 
-ONLY THIS, NOTHING ELSE: 12 small pictures and one overview. The rules in CLAUDE.md apply.
+RESULT: 12 small pictures and one overview in from-you/icons/. Nothing else.
+WHY: small pictures beside the things in lists such as the shop's.
+You don't need the game's source.
 
-WHAT IT IS FOR
-Small pictures beside the things in lists such as the shop's.
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-5-icons FETCH_HEAD
+2. Draw these 12, each as its own file:
+   from-you/icons/helmet.svg
+   from-you/icons/chestplate.svg
+   from-you/icons/leggings.svg
+   from-you/icons/boots.svg
+   from-you/icons/sword.svg
+   from-you/icons/axe.svg
+   from-you/icons/bow.svg
+   from-you/icons/shield.svg
+   from-you/icons/potion.svg
+   from-you/icons/book.svg
+   from-you/icons/heart.svg
+   from-you/icons/coin.svg
+   Each has viewBox="0 0 64 64". One common style: simple, rounded, like clay toys, with a dark outline.
+   Only shapes: no scripts, no text, no pictures, nothing from the internet. Don't copy or trace Minecraft or anybody else.
+3. Make from-you/icons/all.png: all 12 with their names, at 32 and at 128 pixels, on dark and on light.
+   If you can't turn SVG into a picture, leave all.png out and say so in the pull request.
+4. Check: all 12 names are right, each can be seen on dark and on light, and with the names covered one can tell what each is, also at 32 pixels.
+5. Hand in:
+   git add from-you/icons
+   git commit -m "Job 5: item icons"
+   git push -u origin job-5-icons
+   Then open a pull request from job-5-icons to main of frozenhunter9900-coder/clay-arena-mod.
 
-WHAT YOU NEED
-Only this sheet.
-
-WHAT TO DO
-Draw 12 icons as SVG, in one common style: simple, rounded, like clay toys, with a dark outline.
-  helmet, chestplate, leggings, boots, sword, axe, bow, shield, potion, book, heart, coin
-Draw them yourself from simple shapes. Don't copy or trace pictures from Minecraft or anybody else.
-
-WHAT YOU HAND OVER
-from-you/icons/helmet.svg, chestplate.svg and so on: 12 files, each with viewBox="0 0 64 64"
-from-you/icons/all.png    one picture of all 12 with their names, at 32 and at 128 pixels, on dark and on light
-
-DONE WHEN
-- All 12 are there, under these names.
-- Somebody who covers the names can tell what each one is, also at 32 pixels.
-- They can be seen on dark and on light.
-- The .svg files hold only shapes: no scripts, no text, no pictures, nothing from the internet.
-
-NOT PART OF IT
-Different materials such as iron or diamond. Animation.
+NOT WANTED: different materials such as iron or diamond, animation.

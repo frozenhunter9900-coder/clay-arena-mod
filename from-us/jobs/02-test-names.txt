@@ -1,37 +1,34 @@
 JOB 2: AWKWARD TEST NAMES
 
-ONLY THIS, NOTHING ELSE: one file with 150 invented names. The rules in CLAUDE.md apply.
+RESULT: one file, from-you/code/test-names.json, with 150 invented viewer names. Nothing else.
+WHY: names appear on the stream, and strange ones break a layout. We test ours with this list.
+You don't need the game's source.
 
-WHAT IT IS FOR
-Viewers' names appear on the stream, and some of them break a layout. With this list we test whether ours holds.
-
-WHAT YOU NEED
-Only this sheet.
-
-WHAT TO DO
-Invent exactly 150 names, in these groups:
-  long       25   30 to 60 characters, some without any space
-  short      10   one or two characters
-  emoji      25   emoji alone, between letters, and joined ones such as families, flags and skin tones
-  rtl        20   Arabic and Hebrew letters, some mixed with Latin letters and digits
-  accents    20   accents, and letters such as ß, ø, ł, also several marks on one letter
-  scripts    20   Chinese, Japanese, Korean, Hindi, Thai, Cyrillic, Greek
-  code       15   HTML and code as a name, such as <b>Bo</b>, quotes, backslashes, &amp;, {}, %s
-  spaces     15   only spaces, spaces at the start or end, invisible characters
-
-WHAT YOU HAND OVER
-from-you/code/test-names.json, in this form:
-[
-  {"group": "long", "name": "..."},
-  {"group": "spaces", "name": "\u200b\u200b"}
-]
-Write invisible characters as \u codes, so that they can be seen in the file.
-
-DONE WHEN
-- The file is correct JSON with exactly 150 entries, and each group has the number above.
-- No name is there twice.
-- No slurs, insults, sexual words or politics, in any language. In a script you can't read well, use simple words such as "blue bird".
-- No name of a real person, streamer or brand, no real account name, no web address, nothing with @.
-
-NOT PART OF IT
-A program that uses the names.
+STEPS
+1. In your copy of this repository, make a fresh branch:
+   git fetch https://github.com/frozenhunter9900-coder/clay-arena-mod main
+   git switch -c job-2-names FETCH_HEAD
+2. Invent exactly 150 names, in these groups:
+   long     25   30 to 60 characters, some without any space
+   short    10   one or two characters
+   emoji    25   emoji alone, between letters, and joined ones such as families, flags and skin tones
+   rtl      20   Arabic and Hebrew letters, some mixed with Latin letters and digits
+   accents  20   accents, and letters such as ß, ø, ł, also several marks on one letter
+   scripts  20   Chinese, Japanese, Korean, Hindi, Thai, Cyrillic, Greek
+   code     15   HTML and code as a name, such as <b>Bo</b>, quotes, backslashes, &amp;, {}, %s
+   spaces   15   only spaces, spaces at the start or end, invisible characters
+3. Write them to from-you/code/test-names.json in this form:
+   [
+     {"group": "long", "name": "..."},
+     {"group": "spaces", "name": "\u200b\u200b"}
+   ]
+   Write invisible characters as \u codes.
+4. Check, by counting with a small program that you don't hand in:
+   - correct JSON, exactly 150 entries, each group has the number above, no name twice
+   - no slurs, insults, sexual words or politics, in any language. In a script you can't read well, use simple words such as "blue bird"
+   - no real person, streamer, brand or account, no web address, no @
+5. Hand in:
+   git add from-you/code/test-names.json
+   git commit -m "Job 2: test names"
+   git push -u origin job-2-names
+   Then open a pull request from job-2-names to main of frozenhunter9900-coder/clay-arena-mod.
