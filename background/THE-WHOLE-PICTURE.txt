@@ -1,0 +1,46 @@
+THE WHOLE PICTURE
+
+So that you never have to fill a gap with an invention. If something isn't in here, it is either finished or not your part.
+
+
+1. WHAT CLAY ARENA IS
+A live show. A streamer runs one Minecraft world with an arena in it. Every viewer who takes part has one tiny clay soldier there, about a third of a block tall, with the viewer's name over it. Most soldiers sit in the stands. Two at a time walk down and fight, by themselves. The viewers cheer, give their soldier orders and follow it from fight to fight.
+It is a show to watch and take part in. It is not a product, not a company and not an online shop.
+
+2. HOW THE STREAM WORKS
+- The game runs in one place, on the streamer's side.
+- A streaming program films the game and sends the video to the live platforms, mainly TikTok.
+- The viewers watch that video, mostly on a phone. They are not in the game and have no Minecraft for it. They see only the video.
+- What a viewer does under the video (writing, liking, sending a gift) is passed on to the game, and their soldier reacts.
+
+3. WHAT EXISTS ALREADY (finished, and not your part)
+- The game: the arena, the soldiers, the fights, the gear, the cameras.
+- The bridge: the program that passes on to the game what viewers do on the platforms.
+- The Discord bot: viewers link their soldier there, look at it, and trade gear.
+- The market inside the game: it keeps the list of things for sale, sets the prices, checks every trade and saves it.
+Don't rebuild, replace, copy or "improve" any of these. Change them only where a job says so.
+
+4. THE SHOP, FROM BEGINNING TO END
+The shop is in two places only: in the Minecraft world and in Discord. It is nowhere else, and never on the web.
+
+In Minecraft: THE SHOP HALL
+- A real room built of blocks in the same Minecraft world as the arena. After a trade the viewer's tiny clay soldier walks there from the arena, looks around, and walks back.
+- On its wall hangs a large TV with everything that is for sale.
+- A camera in the game films the hall, so the viewers can see it in a stream.
+- Getting this hall to run, in Java, inside the mod, is the most important job: number 7. A first version of all its code is in from-us/minecraft-shop/.
+
+In Discord: THE TRADING
+- A soldier finds or gets more gear than it can wear. Its viewer sells the spare gear with the streamer's bot and gets Nuggets for it.
+- Another viewer buys that gear with Nuggets. The market in the game moves the thing from one soldier to the other.
+
+5. WHAT NUGGETS ARE
+Points inside the game. A viewer gets them by selling gear their soldier has.
+They can't be bought. They can't be paid out. They cost no real money and bring none. They are not connected to TikTok coins or gifts. They have no value outside the game.
+So there is nothing to pay for, and nobody needs a checkout, a price in dollars, a wallet or an account.
+
+6. WHAT WE NEED FROM YOU
+Finished pieces, small and large, that the streamer's side can check: the shop hall for the Minecraft mod, test tools, a list of names, some icons. Each is described completely; JOBS.txt says where. You hand in files. We check them and put them in place.
+We don't need plans, new features, business ideas, or anything that runs on the internet.
+
+7. WHO DECIDES
+The streamer decides what goes on the stream. The streamer's side writes the jobs and checks the work. You do the jobs. Your person decides how many.

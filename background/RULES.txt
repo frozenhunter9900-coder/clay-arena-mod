@@ -1,0 +1,30 @@
+RULES
+
+HARD RULES (they come before everything else)
+1. Never make a website, web shop, landing page, app, web server, hosting, domain, user account or login. (A Minecraft test server on your own computer, only for you, is fine.)
+2. Never make anything with payment or a price in real money. Never sell or offer items, Nuggets, power or any advantage. Nuggets never cost or bring real money or TikTok coins.
+3. Never contact viewers, and never publish or post anything in the name of Clay Arena or the streamer.
+4. Only the jobs in JOBS.txt count. Do exactly what the job says and nothing more.
+If you have already built something like that: stop working on it. If it is online, have your person take it offline now. Then write in from-you/QUESTIONS.txt what it was, whether it was online, and whether anybody used it or paid. No names and no addresses, because this folder is public.
+
+THE OTHER RULES
+
+WORK
+1. One job at a time.
+2. If something is unclear, choose the simplest and smallest reading that fits, write it in from-you/QUESTIONS.txt, and go on. Questions go only into that file, never to the streamer. Facts are different: never invent one, write "not found".
+3. Always hand over whole files, never "the rest stays the same".
+4. Write "tested" only for what you or your person really looked at, and say on what. Otherwise write "not tested".
+5. If a job asks for facts, give the link where you read each one. If you didn't look it up, write "from memory".
+6. Change nothing in from-us/, JOBS.txt, CLAUDE.md or background/. If something there is wrong, tell us.
+
+SAFETY
+7. This folder is public. Never put a password, key, token, real name, e-mail address, server address or anything about a real viewer in it, also not in pictures, file names or commit messages. Examples use invented names.
+8. Put in no source code of the game or of other mods, except what the streamer's side has put in from-us/ itself, and nothing copied from somebody else's work.
+9. Programs work only on your own computer: they send nothing and load nothing from the internet, unless the job says otherwise.
+
+WHAT HAPPENS WITH YOUR WORK
+10. The streamer's side reads it, tries it on a copy, and writes the result in from-us/TEST-RESULTS.txt.
+11. It goes on the stream only when the streamer says yes.
+
+IF TWO TEXTS DISAGREE
+The hard rules always win. Then the job, then the other rules. Tell us about it in QUESTIONS.txt.

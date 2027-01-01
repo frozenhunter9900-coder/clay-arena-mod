@@ -1,0 +1,467 @@
+THE MODS OF CLAY ARENA
+
+For arena version 0.13.89. Minecraft Java Edition 1.21.1, NeoForge 21.1.265 (https://neoforged.net), Java 21.
+No mod files are in this repository: they belong to their authors. The Modrinth links open exactly the version we use. On the two pages without a version in the link (Construction Sticks, Simply Light) pick the version and file name given here. Always take exactly that version.
+"Needed" means the server has it too. "Extra" means the server runs without it: it is for looks, sound, speed or comfort on your own PC, or a library for those.
+
+============================================================
+OUR OWN
+============================================================
+
+Clay Arena 0.13.89 and Curator Media 0.7.8 have no download page. You get both files from the streamer.
+
+============================================================
+NEEDED
+============================================================
+
+Tiny Soldiers (Clay Soldiers Inspired)
+  version: 1.0.2
+  file:    tinysoldiers-neoforge-1.0.2+mc1.21.1.jar
+  page:    https://modrinth.com/mod/tiny-soldiers/version/pIMyRRN9
+  for:     the soldiers themselves: models and movement. The arena can't start without it
+
+Architectury API
+  version: 13.0.12+neoforge
+  file:    architectury-13.0.12-neoforge.jar
+  page:    https://modrinth.com/mod/architectury-api/version/xGfBrBzj
+  for:     library
+
+Artifacts
+  version: 13.2.5
+  file:    artifacts-neoforge-13.2.5.jar
+  page:    https://modrinth.com/mod/artifacts/version/lMfuK0o7
+  for:     treasure items
+
+Cloth Config API
+  version: 15.0.166+neoforge
+  file:    cloth-config-15.0.166-neoforge.jar
+  page:    https://modrinth.com/mod/cloth-config/version/hKRoaPL6
+  for:     library for settings
+
+CMDCam
+  version: 2.2.9
+  file:    CMDCam_NEOFORGE_v2.2.9_mc1.21.1.jar
+  page:    https://modrinth.com/mod/cmdcam/version/ZibX3UR8
+  for:     camera paths
+
+CreativeCore
+  version: 2.13.54
+  file:    CreativeCore_NEOFORGE_v2.13.54_mc1.21.1.jar
+  page:    https://modrinth.com/mod/creativecore/version/v8QrwctR
+  for:     library for CMDCam
+
+Curios API
+  version: 9.6.1+1.21.1
+  file:    curios-neoforge-9.6.1-1.21.1.jar
+  page:    https://modrinth.com/mod/curios/version/8lywiRts
+  for:     library: extra equipment slots
+
+Epic Fight
+  version: 21.18.0-mc1.21.1-neoforge
+  file:    epic-fight-21.18.0-mc1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/epic-fight/version/1iMaJrgO
+  for:     how the soldiers swing, block and dodge
+
+Epic Knights: Shields Armor and Weapons
+  version: 10.17
+  file:    epic-knights-1.21.1-neoforge-10.17.jar
+  page:    https://modrinth.com/mod/epic-knights-shields-armor-and-weapons/version/Pzhaw0LB
+  for:     medieval weapons, shields and armor the soldiers wear
+
+Explosive Enhancement: Reforged
+  version: 1.2.0
+  file:    explosiveenhancement-neoforge-1.21.1-1.2.0.jar
+  page:    https://modrinth.com/mod/explosive-enhancement-forge/version/GYn7YRXz
+  for:     better looking explosions
+
+Exposure
+  version: 1.9.21
+  file:    exposure-neoforge-1.21.1-1.9.21.jar
+  page:    https://modrinth.com/mod/exposure/version/tjX0GpFW
+  for:     cameras; Curator Media records with it
+
+Exposure: Polaroid
+  version: 1.1.6
+  file:    exposure_polaroid-neoforge-1.21.1-1.1.6.jar
+  page:    https://modrinth.com/mod/exposure-polaroid/version/WfVyzdJL
+  for:     instant camera, add-on to Exposure
+
+Fantasy Armor (Medieval Series)
+  version: 1.3.1-1.21.1
+  file:    fantasy-armor-1.3.1-1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/fantasy_armor/version/zp0jA17O
+  for:     armor sets the soldiers wear
+
+Forgified Fabric API
+  version: 0.116.15+2.3.6+1.21.1
+  file:    forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar
+  page:    https://modrinth.com/mod/forgified-fabric-api/version/C4eskNuR
+  for:     library for Sinytra Connector and others
+
+Geckolib
+  version: 4.9.6
+  file:    geckolib-neoforge-1.21.1-4.9.6.jar
+  page:    https://modrinth.com/mod/geckolib/version/k7D9pAsm
+  for:     library for animated models
+
+Iron's Lib
+  version: 1.21.1-2.5.0
+  file:    irons_lib-1.21.1-2.5.0.jar
+  page:    https://modrinth.com/mod/irons-lib/version/UhUo5Pkj
+  for:     library for Iron's Spells
+
+Iron's Spells 'n Spellbooks
+  version: 1.21.1-3.16.5
+  file:    irons_spellbooks-1.21.1-3.16.5.jar
+  page:    https://modrinth.com/mod/irons-spells-n-spellbooks/version/ZRR0xe46
+  for:     spells, scrolls and spell books
+
+Living Wind
+  version: v1.5.1-NeoForge-1.21.1
+  file:    LivingWind-NeoForge-1.21.1-v1.5.1.jar
+  page:    https://modrinth.com/mod/living-wind/version/CS0av63P
+  for:     wind
+
+Moonlight Lib
+  version: 1.21.1-3.9.7
+  file:    moonlight-1.21.1-3.9.7-neoforge.jar
+  page:    https://modrinth.com/mod/moonlight/version/Knz2URAH
+  for:     library for vista
+
+Pehkui
+  version: 3.8.3+1.21-neoforge
+  file:    Pehkui-3.8.3+1.21-neoforge.jar
+  page:    https://modrinth.com/mod/pehkui/version/nKHizsl6
+  for:     sizes of players and mobs
+
+playerAnimator
+  version: 2.0.4+1.21.1-forge
+  file:    player-animation-lib-forge-2.0.4+1.21.1.jar
+  page:    https://modrinth.com/mod/playeranimator/version/HJZB6bmA
+  for:     library for animations
+
+Plushie Buddies
+  version: 1.0.1-neofroge-1.21.1
+  file:    plushie_buddies-1.0.1-neofroge-1.21.1.jar
+  page:    https://modrinth.com/mod/plushie-buddies/version/79cJi8lU
+  for:     decoration
+
+Relics
+  version: 0.12.15
+  file:    relics-1.21.1-0.12.15.jar
+  page:    https://modrinth.com/mod/relics-mod/version/hcBUHkAt
+  for:     items with special effects
+
+Reliquified Artifacts
+  version: 1.0.13
+  file:    reliquified_artifacts-1.21.1-1.0.13.jar
+  page:    https://modrinth.com/mod/reliquified-artifacts/version/UlTxdDJO
+  for:     lets Relics and Artifacts work together
+
+ShatterLib | OctoLib
+  version: 0.6.3.3+1.21
+  file:    OctoLib-NEOFORGE-0.6.3.3-1.21.jar
+  page:    https://modrinth.com/mod/shatterbyte-lib/version/aIleBDMN
+  for:     library for Relics
+
+Shield Expansion
+  version: 1.4.3
+  file:    shieldexp-neoforge-1.21.1-1.4.3.jar
+  page:    https://modrinth.com/mod/shield-expansion/version/UC512VgT
+  for:     more shields
+
+Sinytra Connector
+  version: 2.0.0-beta.17+1.21.1
+  file:    connector-2.0.0-beta.17+1.21.1-full.jar
+  page:    https://modrinth.com/mod/connector/version/IITF0PRC
+  for:     lets Fabric mods run on NeoForge
+
+Tool Trims
+  version: 3.0.7+1.21.1
+  file:    tool-trims-v3.0.7-for-1.21.1.jar
+  page:    https://modrinth.com/mod/tool-trims/version/2MVXIAn7
+  for:     trims on weapons and tools
+
+vista
+  version: 1.21.1-6.1.0
+  file:    vista-1.21.1-6.1.0-neoforge.jar
+  page:    https://modrinth.com/mod/vista_tv/version/MwNhuimK
+  for:     the TVs and cameras of the arena
+
+WorldEdit
+  version: 7.3.8
+  file:    worldedit-mod-7.3.8.jar
+  page:    https://modrinth.com/mod/worldedit/version/WTAFvuRx
+  for:     building
+
+Construction Sticks
+  version: 1.5.1
+  file:    ConstructionSticks-1.21.1-1.5.1.jar
+  page:    https://modrinth.com/mod/construction-sticks
+  for:     the better sticks a soldier can fight with
+
+Simply Light
+  version: 1.5.3
+  file:    simplylight-1.5.3+1.21.1-b4.jar
+  page:    https://www.curseforge.com/minecraft/mc-mods/simply-light
+  for:     lamps
+
+============================================================
+EXTRA
+============================================================
+
+3D Skin Layers
+  version: 1.12.0
+  file:    skinlayers3d-neoforge-1.12.0-mc1.21.1.jar
+  page:    https://modrinth.com/mod/3dskinlayers/version/OoBtZ9io
+  for:     player skins in 3D
+
+Auroras
+  version: 1.6.2
+  file:    Auroras-1.21-1.6.2.jar
+  page:    https://modrinth.com/mod/auroras/version/L0KPECkM
+  for:     northern lights
+
+Better Clouds
+  version: 1.13.11+1.21.1-neoforge-release
+  file:    better-clouds-1.13.11+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/better-clouds/version/UvRCtZxT
+  for:     clouds
+
+Better Third Person
+  version: 1.9.0
+  file:    BetterThirdPerson-neoforge-1.9.0.jar
+  page:    https://modrinth.com/mod/better-third-person/version/aG5y4JUQ
+  for:     better view from behind
+
+BetterF3
+  version: 11.0.3
+  file:    BetterF3-11.0.3-NeoForge-1.21.1.jar
+  page:    https://modrinth.com/mod/betterf3/version/maXNB1dn
+  for:     clearer debug screen
+
+Borderless Window
+  version: 1.7.5_1
+  file:    borderless-neoforge-1.21.1-1.7.5_1-all.jar
+  page:    https://modrinth.com/mod/borderless-window/version/fAp1G5Ro
+  for:     fullscreen without a border
+
+Camera Overhaul
+  version: 2.1.2-neoforge+mc.1.21-1.21.1
+  file:    CameraOverhaul-v2.1.2-neoforge+mc[1.21-1.21.1].jar
+  page:    https://modrinth.com/mod/cameraoverhaul/version/rZdpFGSR
+  for:     the camera leans with your movement
+
+Continuity
+  version: 3.0.0+1.21.neoforge
+  file:    continuity-3.0.0+1.21.neoforge.jar
+  page:    https://modrinth.com/mod/continuity/version/eXGUs5sy
+  for:     connected glass
+
+Distant Horizons
+  version: 3.5.0-1.21.1
+  file:    DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar
+  page:    https://modrinth.com/mod/distanthorizons/version/tEprc6zx
+  for:     long view
+
+Dynamic Crosshair
+  version: 9.11+1.21.1-neoforge
+  file:    dynamiccrosshair-9.11+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/dynamiccrosshair/version/RShcBQz5
+  for:     the crosshair fits what you do
+
+Effectual
+  version: 1.4.2-1.21.1
+  file:    effectual-neoforge-1.4.2-1.21.1.jar
+  page:    https://modrinth.com/mod/effectual/version/BM24IMvt
+  for:     small effects around you
+
+Entity Culling
+  version: 1.11.3
+  file:    entityculling-neoforge-1.11.3-mc1.21.1.jar
+  page:    https://modrinth.com/mod/entityculling/version/eieYbWYb
+  for:     speed
+
+Essential Mod
+  version: 1.5.3
+  file:    Essential_1-5-3_neoforge_1-21-1.jar
+  page:    https://modrinth.com/mod/essential/version/M4P8TCdl
+  for:     friends and screenshots, not used by the arena
+
+Euphoria Patches
+  version: 1.11.8-r5.10.1-neoforge
+  file:    EuphoriaPatcher-1.11.8-r5.10.1-neoforge.jar
+  page:    https://modrinth.com/mod/euphoria-patches/version/F4NUkycu
+  for:     more options for the Complementary shader
+
+Fzzy Config
+  version: 0.7.7+fix1+1.21+neoforge
+  file:    fzzy_config-0.7.7+fix1+1.21+neoforge.jar
+  page:    https://modrinth.com/mod/fzzy-config/version/jRuOkBAG
+  for:     library for settings
+
+InvMove
+  version: 0.9.3+1.21.1-neoforge
+  file:    InvMove-0.9.3+1.21.1-NeoForge.jar
+  page:    https://modrinth.com/mod/invmove/version/C7ePwvWW
+  for:     walk while your inventory is open
+
+Iris Shaders
+  version: 1.8.14-beta.1+1.21.1-neoforge
+  file:    iris-neoforge-1.8.14-beta.1+mc1.21.1.jar
+  page:    https://modrinth.com/mod/iris/version/KduFYu4t
+  for:     shaders
+
+Kotlin for Forge
+  version: 5.13.0
+  file:    kotlinforforge-5.13.0-all.jar
+  page:    https://modrinth.com/mod/kotlin-for-forge/version/9ZlVvei8
+  for:     library
+
+Mouse Tweaks
+  version: 1.21-2.26.1-neoforge
+  file:    MouseTweaks-neoforge-mc1.21-2.26.1.jar
+  page:    https://modrinth.com/mod/mouse-tweaks/version/9I21YYxf
+  for:     faster inventory with the mouse
+
+Particle Core
+  version: 0.3.3+1.21+neoforge
+  file:    particle_core-0.3.3+1.21+neoforge.jar
+  page:    https://modrinth.com/mod/particle-core/version/2QF4NhZD
+  for:     speed with many particles
+
+Particle Effects
+  version: 2.0.1+1.21.1+neoforge
+  file:    ParticleEffects-2.0.1+1.21.1+neoforge.jar
+  page:    https://modrinth.com/mod/particle-effects/version/d4gnhlYh
+  for:     new particles for potion effects
+
+Particle Rain
+  version: v4.0.5+1.21.1-neoforge
+  file:    particlerain-4.0.5+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/particle-rain/version/fUkofi3G
+  for:     better looking weather
+
+Physics Mod
+  version: 3.0.37
+  file:    physics-mod-3.0.37-mc-1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/physicsmod/version/J2nDhjf2
+  for:     the soldiers and blocks break into real pieces
+
+Sodium
+  version: mc1.21.1-0.8.13-neoforge
+  file:    sodium-neoforge-0.8.13+mc1.21.1.jar
+  page:    https://modrinth.com/mod/sodium/version/uMOpc5uV
+  for:     speed
+
+Sodium Dynamic Lights
+  version: 2.0.2+1.21.1-neoforge
+  file:    sodium_dynamic_lights-2.0.2+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/sodium-dynamic-lights/version/4cI3bWuZ
+  for:     torches in the hand give light
+
+Sodium Options API
+  version: 2.2.0+1.21.1-neoforge
+  file:    sodium_options_api-2.2.0+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/sodium-options-api/version/flCfuOlo
+  for:     library for settings
+
+Sound Physics Remastered
+  version: neoforge-1.21.1-1.5.5
+  file:    sound-physics-remastered-neoforge-1.21.1-1.5.5.jar
+  page:    https://modrinth.com/mod/sound-physics-remastered/version/FzWntP3D
+  for:     echo and muffled sound
+
+Stellar View
+  version: 0.5.3
+  file:    Stellar.View-1.21.1-0.5.3-NeoForge.jar
+  page:    https://modrinth.com/mod/stellarview/version/g6rSPP7e
+  for:     stars
+
+Streamotes: Streamer Emotes
+  version: 1.2.15+1.21
+  file:    streamotes-NEOFORGE-1.2.15+1.21.jar
+  page:    https://modrinth.com/mod/streamotes/version/cfEBcwJi
+  for:     emotes in the chat bubbles
+
+Sun and Moon Celestial Configuration
+  version: 1.1.3-1.21.1-neoforge
+  file:    celesteconfig-neoforge-1.21.1-1.1.3.jar
+  page:    https://modrinth.com/mod/celestial-config/version/4gbLNh0j
+  for:     size of sun and moon
+
+SwingThrough
+  version: 1.0.5+1.21
+  file:    swingthrough-1.0.5+1.21.jar
+  page:    https://modrinth.com/mod/swingthrough/version/ELQQ49mK
+  for:     hit through grass and flowers
+
+TLib
+  version: 1.5.0-1.21.1
+  file:    tlib-neoforge-1.5.0-1.21.1.jar
+  page:    https://modrinth.com/mod/tlib/version/hRjgkoz4
+  for:     library
+
+TxniLib
+  version: 2.1.0+1.21.1-neoforge
+  file:    txnilib-2.1.0+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/txnilib/version/fqFbbxlH
+  for:     library
+
+YetAnotherConfigLib (YACL)
+  version: 3.8.2+1.21.1-neoforge
+  file:    yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar
+  page:    https://modrinth.com/mod/yacl/version/7TVdVtxF
+  for:     library for settings
+
+Chats Flotantes 3D, by Loquendo2006d
+  version: 1.29.4
+  file:    chats-flotantes-3d-1.29.4-neoforge-mc1.21.1.jar
+  page:    no official page found, so there is no link here
+  for:     cards of the live chat for whoever streams. You don't need it to join
+
+============================================================
+RESOURCE PACKS AND SHADER (EXTRA)
+============================================================
+
+Bitmap Vanilla Shader
+  version: P2.0-0.1
+  file:    bitmap-vanilla-shader_v.p2.0-0.1.zip
+  page:    https://modrinth.com/resourcepack/bitmap-vanilla-shader/version/zWnzLVLk
+  for:     Renders the game with only the colors black and white (bitmap)
+
+Clean Connected Glass
+  version: 0.0.2
+  file:    Clean Connected Glass [1.20-26.x].zip
+  page:    https://modrinth.com/resourcepack/clean-connected-glass/version/xvJ7iBOr
+  for:     Adds connected glass without the streaks in the middle
+
+Complementary Shaders - Reimagined
+  version: r5.10.1
+  file:    ComplementaryReimagined_r5.10.1.zip
+  page:    https://modrinth.com/shader/complementary-reimagined/version/fokAwHpM
+  for:     the shader of the stream
+
+Cubic Sun & Moon
+  version: 1.8.5
+  file:    cubic-sun-moon-v1.8.5.zip
+  page:    https://modrinth.com/resourcepack/cubic-sun-moon/version/zHa4qeKn
+  for:     Recreates the Sun and the Moon in 3D and is compatible with mods that add sky features
+
+Os' Colorful Grasses
+  version: Tall-26.3
+  file:    Os' Colorful Grasses (Tall).zip
+  page:    https://modrinth.com/resourcepack/os-colorful-grasses/version/PQqK5ppM
+  for:     Fluffier grasses! Tall, short, or original X style versions available, as well as a mix of the three for the optimal balance of visuals & performance. Get the full version on Patreon!
+
+Simple Grass Flowers
+  version: 2.0.0
+  file:    Simple Grass Flowers v2.0.0.zip
+  page:    https://modrinth.com/resourcepack/simple-grass-flowers/version/Cd4Xa7Sr
+  for:     Gives Grass, Podzol, Mycelium, Crimson Nylium, and Warped Nylium vanilla-friendly flowers, clovers, and rocks!
+
+Vanilla Experience+
+  version: v2.1
+  file:    §6§lVanilla Experience+§0.zip
+  page:    https://modrinth.com/resourcepack/vanilla-exp/version/mkAZb0Yd
+  for:     It improves, refines, and fixes various aspects while keeping the Vanilla style
