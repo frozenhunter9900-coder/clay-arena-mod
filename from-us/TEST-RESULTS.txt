@@ -1,0 +1,5 @@
+TEST RESULTS
+
+The newest entry is at the top. Each one says which file was tried, on what, what worked and what has to change.
+
+(nothing yet)
