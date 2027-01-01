@@ -89,5 +89,5 @@ HOW TO REPORT, AFTER EACH STEP
 Write "tested" only for what really ran in the game. "It compiles" is not a test. "I don't know" is a good answer.
 
 WHAT YOU HAND BACK
- The new .java files, whole, without Market.java, in from-you/minecraft-shop/. A list of every line that is different from HOOKS.txt, in the REPORT.txt there. No patches, and nothing from the game's source.
+ Everything in from-you/minecraft-shop/: the new .java files, whole, without Market.java; your changes to the game's own files as changes.patch; and in REPORT.txt every line that differs from HOOKS.txt.
  The streamer's side puts it into the newest version, tests it on a copy, and tells you what went wrong.
