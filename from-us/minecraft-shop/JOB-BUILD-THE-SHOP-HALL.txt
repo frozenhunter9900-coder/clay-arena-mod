@@ -7,7 +7,7 @@ If you are building a website, a web shop, accounts, payments, prices in money, 
 If any file you have says something different about the shop, this one counts.
 
 WHAT YOU BUILD
-A small hall in the Minecraft world where viewers' tiny clay soldiers walk in, look at the goods on a large TV, and walk home. A first version of all the code is here. It has NEVER been compiled and NEVER run. Your job is to get it running in the 0.13.87 source you already have, find its mistakes, and make the hall look good.
+A small hall in the Minecraft world where viewers' tiny clay soldiers walk in, look at the goods on a large TV, and walk home. A first version of all the code is here. It has NEVER been compiled and NEVER run. Your job is to get it running in the 0.13.89 source (source/clay-arena-source.zip), find its mistakes, and make the hall look good.
 
 THE FILES IN THIS FOLDER
   JOB-BUILD-THE-SHOP-HALL.txt   this file
@@ -24,7 +24,7 @@ THE FILES IN THIS FOLDER
 NEVER COMPILED: all six .java files and all lines in HOOKS.txt. Checked so far only by reading: each place in HOOKS.txt is there exactly once in 0.13.87.
 
 LIMITS
-- This repository is PUBLIC. The game's source is not: never put a file, a piece or a text from the 0.13.87 source or its docs into it. Only the files of this folder and new files of your own may go there.
+- This repository is PUBLIC. The source in source/clay-arena-source.zip is the public one. Never add any other version of it.
 - The rules in the source you were given (AGENTS.md, docs/RULES.md) count for you too.
 - New code only in these files. In files that exist already only the lines from HOOKS.txt. If you need another one, write it in from-you/QUESTIONS.txt and go on with what works without it.
 - No new library, no website, no server, no web request, no saving, no change to anything a viewer owns.
@@ -35,7 +35,7 @@ THE STEPS. One at a time. Report after each one, then go on without waiting, unl
 
 STEP 0, ANSWER SHORTLY
  a. The shop in your own words, three sentences.
- b. Can you build the 0.13.87 source, or can your person? Can one of you start the test server and look at the game?
+ b. Can you build the source, or can your person? Can one of you start the test server and look at the game?
  c. What is unclear.
  Then start with step 1 right away.
 

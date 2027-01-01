@@ -1,7 +1,7 @@
 THE SHOP HALL: HOOKS IN THE EXISTING FILES (for the 0.13.87 source)
 
-These are the only changes in files that exist already. Everything is in src/main/java/com/clayarena/. Find each place yourself in the source you were given; it is described here in words, because the game's source must never be copied into a public place.
-Each of these places was found exactly once in 0.13.87. Nothing here has been compiled yet, so a wrong name or type can turn up. If a place looks different in your copy, stop and ask.
+These are the only changes in files that exist already. Everything is in src/main/java/com/clayarena/. Find each place yourself in the source; it is described here in words.
+Each of these places was found exactly once in 0.13.87. Nothing here has been compiled yet, so a wrong name or type can turn up. If a place looks different in 0.13.89, find the matching one and write it down.
 Keep the comment "// mode: shop" at the end of every line you add.
 
 1. Match.java
