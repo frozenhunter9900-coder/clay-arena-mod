@@ -1,0 +1,43 @@
+JOB 9: PREVIEW OF A ROOM WITHOUT MINECRAFT
+
+ONLY THIS, NOTHING ELSE: a small Java program that turns the building code of a room into pictures. The rules in CLAUDE.md apply.
+
+THE WISH
+We want to see how a room like the shop hall looks without starting a game.
+
+WHAT YOU NEED
+from-us/minecraft-shop/ShopHall.java and RoomHost.java. You don't need the game's source for this job, or Minecraft.
+Java 21. No other library: java.awt and javax.imageio can draw and save pictures.
+
+WHAT TO DO
+1. ShopHall.java builds through RoomHost and a few Minecraft classes (BlockPos, BlockState, Blocks, ServerLevel and so on). Write tiny stand-ins of your own for the ones it uses, with the same names, that only remember which block stands where. Write them yourself. Copy nothing from Minecraft or NeoForge.
+2. Run the unchanged ShopHall.java against them, step by step, until it says that it stands.
+3. Draw the result:
+   above.png     from above with the ceiling taken off, one square for each block, the 40 standing places as dots with their numbers
+   north.png     the inside of each wall, seen from the middle: also south.png, east.png, west.png
+   camera.png    what the camera sees, in perspective, from ShopHall.camera() with its direction, 1920 x 1080, 70 degrees high
+   corner.png    the whole room from a corner above, with the ceiling and the two near walls taken off
+4. Each kind of block gets one colour that you choose, close to the real one. A block without a colour is drawn in bright pink and named in the output. Don't use pictures from Minecraft.
+5. In camera.png soldiers stand on all 40 places, as simple figures a third of a block tall.
+6. The program also checks and prints:
+   - Can one walk from outside through the door to each of the 40 places (1 wide, 2 high)?
+   - Does a block stand in a standing place, or right in front of the camera?
+   - How much of the TV does the camera see, in percent?
+   - How many blocks, how many steps, and most blocks in one step
+
+WHAT YOU HAND OVER
+from-you/room-preview/    the program with the stand-ins, all as .java files
+from-you/room-preview/README.txt    the one command that runs it, for Windows and Linux
+from-you/room-preview/pictures/     the seven pictures
+
+DONE WHEN
+- One command makes all seven pictures from the unchanged ShopHall.java in less than 30 seconds.
+- Somebody who changes a colour or moves the counter in ShopHall.java sees it in the pictures after running it again.
+- A block put into the doorway on purpose is found by the check.
+- It opens no window and needs no internet.
+
+PROOF
+The pictures, and the printed output of a good run and of the one with the blocked door.
+
+NOT PART OF IT
+Changing the hall. Making it look like Minecraft exactly. A viewer in a browser.

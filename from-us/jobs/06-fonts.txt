@@ -1,0 +1,34 @@
+JOB 6: FONTS
+
+ONLY THIS, NOTHING ELSE: one text file with 10 fonts. The rules in CLAUDE.md apply.
+
+WHAT IT IS FOR
+We look for lettering that is easy to read on a phone and that we may use on a stream.
+
+WHAT YOU NEED
+A way to open web pages. If you have none, write that in from-you/QUESTIONS.txt and take the next job. Don't do it from memory.
+
+WHAT TO DO
+Find 10 fonts:
+  5 for titles     thick, friendly, like toys or clay
+  5 for lists      very readable when small, with digits that can't be confused
+Each must be free, also for a stream that earns money. Read its license yourself.
+
+WHAT YOU HAND OVER
+from-you/code/fonts.txt, for each font:
+  Name:
+  For: title / list
+  Page: the link to its official page
+  License: its name, and the link where you read it
+  The sentence in the license that allows this use, copied exactly:
+  Letters: does it have accents, Cyrillic, Greek? (as its page says, or "not stated")
+  Why this one: one sentence
+
+DONE WHEN
+- There are 10 different fonts, 5 of each kind.
+- You opened every link, and every link works.
+- Every license sentence really stands on the linked page.
+- What you couldn't find says "not found". Nothing is guessed.
+
+NOT PART OF IT
+Uploading font files. Putting them into the game.

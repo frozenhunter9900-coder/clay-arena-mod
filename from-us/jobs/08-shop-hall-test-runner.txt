@@ -1,0 +1,58 @@
+JOB 8: SHOP HALL TEST RUNNER
+
+ONLY THIS, NOTHING ELSE: a command for the test server that tests the shop hall by itself. The rules in CLAUDE.md apply.
+
+THE WISH
+After every change we want to know within minutes whether the shop hall still works, without anybody watching.
+
+WHAT YOU NEED
+Job 7 has to run in your test server first. If it doesn't run yet, do job 9 or 11 and come back.
+from-us/minecraft-shop/JOB-BUILD-THE-SHOP-HALL.txt, steps 4 and 5: the cases
+from-us/minecraft-shop/2-GAME-CODE.txt: how the hall has to behave
+The 0.13.87 source that you already have
+
+WHAT TO DO
+1. Write ShopTest.java, one new class. "/arena shoptest" starts it, "/arena shoptest stop" ends it and cleans up.
+2. It invents viewers of its own, all with names that begin with "shoptest_". It puts them in the way the source already does it for test viewers. If there is no such way, describe what is missing in QUESTIONS.txt.
+3. It plays these cases one after the other:
+   a. one trip by "!visit" and back by "!arena"
+   b. a trip after a practice trade, home by itself after about 90 seconds
+   c. called to a fight on the way out
+   d. called to a fight in the hall
+   e. called to a fight on the way back
+   f. "!arena" while still walking in: comes in first, then goes home
+   g. 50 at once: 40 go, 10 stay
+   h. closing the shop with soldiers inside
+   i. all sent home at once, as when a big mode begins
+   j. a body in the hall disappears: its viewer has a soldier in the arena again within a few seconds
+   k. sudden stop: "/arena shoptest crash" leaves soldiers in the hall and says "now stop the server hard". After the next start "/arena shoptest after" checks that the hall is empty.
+4. All the time, 20 times a second, it checks the most important rule: every test viewer has exactly one soldier, never two, and never none for longer than 10 seconds.
+5. Each case has a time limit. A case that hangs is a fail, and the next one starts.
+6. At the end it takes away all its viewers and bodies.
+
+It must never run by accident on the real server: without the start option -Dclayarena.test=true the command only answers "Only on a test server".
+
+FILES YOU MAY CHANGE (in the source)
+New: ShopTest.java. In ArenaCommands.java only the lines for the command, in Match.java at most one line in tick(). Mark each with "// mode: shoptest".
+If a case can't be reached without changing more, leave it out and say so.
+
+WHAT YOU HAND OVER
+from-you/shop-test/ShopTest.java
+from-you/shop-test/HOOKS.txt    the lines for the existing files, and in words where they go. Nothing copied from the source.
+from-you/shop-test/REPORT.txt   the result of a real run
+
+THE RESULT, in the chat and in logs/shop-test.txt, one line for each case:
+   PASS a trip and back            31 s
+   FAIL e fight on the way back    two soldiers for shoptest_07 at tick 4120
+
+DONE WHEN
+- All cases run one after the other without a hand on the keyboard, except k.
+- It finds a mistake that is really there: break Rooms.java on purpose in two ways (for example, don't discard a body), and show that a case fails. Then undo it.
+- After it, no test viewer and no body is left, also after "stop".
+- Without the start option it does nothing.
+
+PROOF
+logs/shop-test.txt of a run where all is well, and of the two broken ones.
+
+NOT PART OF IT
+Repairing the hall: a mistake you find goes in the report of job 7. Tests of fights, gifts or saving.
