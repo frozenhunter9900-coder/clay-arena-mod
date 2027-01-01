@@ -14,7 +14,7 @@ It is a show to watch and take part in. It is not a product, not a company and n
 - What a viewer does under the video (writing, liking, sending a gift) is passed on to the game, and their soldier reacts.
 
 3. WHAT EXISTS ALREADY (finished, and not your part)
-- The game: the arena, the soldiers, the fights, the gear, the cameras.
+- The game: the arena, the soldiers, the fights, the gear, the cameras. Its Java source is in source/clay-arena-source.zip.
 - The bridge: the program that passes on to the game what viewers do on the platforms.
 - The Discord bot: viewers link their soldier there, look at it, and trade gear.
 - The market inside the game: it keeps the list of things for sale, sets the prices, checks every trade and saves it.
@@ -27,7 +27,7 @@ In Minecraft: THE SHOP HALL
 - A real room built of blocks in the same Minecraft world as the arena. After a trade the viewer's tiny clay soldier walks there from the arena, looks around, and walks back.
 - On its wall hangs a large TV with everything that is for sale.
 - A camera in the game films the hall, so the viewers can see it in a stream.
-- Getting this hall to run, in Java, inside the mod, is the most important job: number 7. A first version of all its code is in from-us/minecraft-shop/.
+- Getting this hall to run, in Java, inside the mod, is the most important job: number 7. A first version of all its code is in from-us/minecraft-shop/. It goes into the game's source, source/clay-arena-source.zip.
 
 In Discord: THE TRADING
 - A soldier finds or gets more gear than it can wear. Its viewer sells the spare gear with the streamer's bot and gets Nuggets for it.

@@ -12,14 +12,14 @@ THE OTHER RULES
 WORK
 1. One job at a time.
 2. If something is unclear, choose the simplest and smallest reading that fits, write it in from-you/QUESTIONS.txt, and go on. Questions go only into that file, never to the streamer. Facts are different: never invent one, write "not found".
-3. Always hand over whole files, never "the rest stays the same".
+3. Hand over new files whole, never "the rest stays the same". Changes to the game's own files go into one changes.patch.
 4. Write "tested" only for what you or your person really looked at, and say on what. Otherwise write "not tested".
 5. If a job asks for facts, give the link where you read each one. If you didn't look it up, write "from memory".
-6. Change nothing in from-us/, JOBS.txt, CLAUDE.md or background/. If something there is wrong, tell us.
+6. Change nothing in from-us/, source/, JOBS.txt, CLAUDE.md or background/. If something there is wrong, tell us.
 
 SAFETY
 7. This folder is public. Never put a password, key, token, real name, e-mail address, server address or anything about a real viewer in it, also not in pictures, file names or commit messages. Examples use invented names.
-8. Put in no source code of the game or of other mods, except what the streamer's side has put in from-us/ itself, and nothing copied from somebody else's work.
+8. The game's source for you is source/clay-arena-source.zip, version 0.13.89. Put no other version of it in here, no source code of other mods, and nothing copied from somebody else's work.
 9. Programs work only on your own computer: they send nothing and load nothing from the internet, unless the job says otherwise.
 
 WHAT HAPPENS WITH YOUR WORK
